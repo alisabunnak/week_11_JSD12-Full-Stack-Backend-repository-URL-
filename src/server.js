@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 
-import { router as apiRoutes } from "./routes/v1/index.js";
+import { router as apiRoutes } from "./routes/index.js";
+import { connectDB } from "./config/mongobd.js";
 
 const app = express();
 
@@ -42,9 +43,11 @@ app.get("/", (req, res) => {
   </html>`);
 });
 
-app.use("/api/v1", apiRoutes);
+app.use("/api", apiRoutes);
 
 const port = 3002;
+
+await connectDB();
 
 app.listen(port, () => {
   console.log(`Server running on port ${port} :earth_africa:`);

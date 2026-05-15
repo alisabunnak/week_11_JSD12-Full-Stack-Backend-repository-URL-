@@ -1,10 +1,8 @@
 ### Read all users
-Send Request
-GET http://localhost:3002/api/users
+GET http://localhost:3002/api/v1/users
 
 ### Create a new user
-Send Request
-POST http://localhost:3002/users
+POST http://localhost:3002/api/v1/users
 Content-Type: application/json
 
 {
@@ -14,8 +12,7 @@ Content-Type: application/json
 }
 
 ### Update a user
-Send Request
-PUT http://localhost:3002/users/1
+PUT http://localhost:3002/api/v1/users/1
 Content-Type: application/json
 
 {
@@ -23,5 +20,6 @@ Content-Type: application/json
     "email": "neeti@example.com",
     "password": "pass123"
 }
+
 
 
